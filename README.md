@@ -4,9 +4,9 @@ On-device Android APK protector and REPACK studio for Android 7.0â€“15 (API 24â€
 
 Fortify combines native C++ protection engines, DEX and string encryption, bytecode virtualization, Custom R8 renaming, independent ARSC and resource directory obfuscation, native runtime shielding, and an on-device APK editor in one Android app.
 
-- **Website & Downloads:** [inmsuvo.github.io/fortify](https://www.google.com/search?q=https://inmsuvo.github.io/fortify/)
-- **Documentation:** [inmsuvo.github.io/fortify/docs.html](https://www.google.com/search?q=https://inmsuvo.github.io/fortify/docs.html)
-- **Releases:** [github.com/inmsuvo/fortify/releases](https://www.google.com/search?q=https://github.com/inmsuvo/fortify/releases)
+- **Website & Downloads:** [inmsuvo.github.io/fortify](https://www.google.com/search?q=https://inmsuvo.github.io/apk-fortify/)
+- **Documentation:** [inmsuvo.github.io/fortify/docs.html](https://www.google.com/search?q=https://inmsuvo.github.io/apk-fortify/docs)
+- **Releases:** [github.com/inmsuvo/fortify/releases](https://www.google.com/search?q=https://github.com/inmsuvo/apk-fortify/releases)
 - **Community:** [t.me/apkfortify](https://www.google.com/search?q=https://t.me/apkfortify)
 
 ## Features
