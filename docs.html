@@ -59,6 +59,7 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -69,12 +70,14 @@
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     a { color: var(--accent); text-decoration: none; }
 
     .container {
+      width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
@@ -129,18 +132,20 @@
     .nav a { color: var(--muted); }
     .nav a.active { color: var(--ink); }
 
-    /* Desktop Docs 2-column layout */
+    /* Desktop 2-column docs layout */
     .docs-layout {
       display: grid;
       grid-template-columns: 230px minmax(0, 1fr);
       gap: 40px;
-      padding: 40px 0 68px;
+      padding-top: 44px;
+      padding-bottom: 68px;
+      align-items: start;
     }
 
     .toc {
       position: sticky;
       top: 86px;
-      align-self: start;
+      min-width: 0;
       border-right: 1px solid var(--border);
       padding-right: 18px;
     }
@@ -160,12 +165,27 @@
     }
     .toc a {
       display: block;
-      padding: 6px 8px;
+      padding: 6px 10px;
       border-radius: 6px;
       font-size: 14px;
       color: var(--muted);
     }
+    .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
 
+    .docs-content {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .docs-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
     .eyebrow {
       display: inline-block;
       font-family: var(--font-mono);
@@ -174,23 +194,23 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1, h2, h3 {
       font-family: var(--font-display);
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.22;
       margin-top: 0;
     }
-    h1 { font-size: 38px; margin-bottom: 12px; }
+    h1 { font-size: 38px; margin-bottom: 10px; }
     h2 { font-size: 24px; margin-bottom: 12px; }
     h3 { font-size: 17px; margin: 18px 0 6px; }
 
     .lead {
       font-size: 16.5px;
       color: var(--muted);
-      margin: 0 0 28px;
+      margin: 0;
     }
 
     .doc-section {
@@ -198,33 +218,40 @@
       padding-bottom: 28px;
       margin-bottom: 28px;
       border-bottom: 1px solid var(--border);
+      min-width: 0;
+      overflow-wrap: break-word;
     }
     .doc-section:last-child { border-bottom: none; margin-bottom: 0; }
     .doc-section p { margin: 0 0 12px; color: var(--muted); }
+    .doc-section p:last-child { margin-bottom: 0; }
     .doc-section ul, .doc-section ol {
       margin: 0 0 12px;
       padding-left: 20px;
       color: var(--muted);
     }
+    .doc-section ul:last-child, .doc-section ol:last-child { margin-bottom: 0; }
     .doc-section li { margin-bottom: 8px; }
+    .doc-section li:last-child { margin-bottom: 0; }
     .doc-section strong { color: var(--ink); }
 
     code {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       background: var(--mono-bg);
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--ink);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .callout {
       background: var(--surface);
       border-left: 3px solid var(--accent);
       border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
-      margin: 14px 0 0;
+      padding: 12px 14px;
+      margin-top: 14px;
       font-size: 14px;
       color: var(--muted);
     }
@@ -242,71 +269,54 @@
       gap: 12px;
     }
 
-    /* Phone-native layout: horizontal chip TOC bar + compact app cards */
-    @media (max-width: 760px) {
-      body { font-size: 15px; }
+    /* Mobile-native layout */
+    @media (max-width: 780px) {
+      body { font-size: 14.5px; line-height: 1.6; }
       .container { padding: 0 14px; }
-      .topbar-inner { height: 54px; gap: 10px; }
+
+      .topbar-inner { height: 52px; gap: 10px; }
       .brand { font-size: 18px; gap: 8px; }
       .brand-mark { width: 26px; height: 26px; font-size: 13px; border-radius: 6px; }
-      .nav { gap: 12px; font-size: 13px; }
+      .nav { gap: 14px; font-size: 13px; }
       .nav a.hide-mobile { display: none; }
 
       .docs-layout {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 16px 0 36px;
+        display: block;
+        padding-top: 22px;
+        padding-bottom: 32px;
       }
 
-      .toc {
-        position: sticky;
-        top: 54px;
-        z-index: 20;
-        background: var(--bg);
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        margin: 0 -14px;
-        padding: 10px 14px;
-      }
-      .toc-title { display: none; }
-      .toc-links {
-        flex-direction: row;
-        overflow-x: auto;
-        gap: 8px;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-      .toc-links::-webkit-scrollbar { display: none; }
-      .toc a {
-        flex-shrink: 0;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 6px 12px;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--ink);
-        white-space: nowrap;
-      }
+      .toc { display: none; }
 
-      h1 { font-size: 26px; margin-bottom: 8px; }
-      h2 { font-size: 20px; margin-bottom: 10px; }
-      h3 { font-size: 16px; margin: 14px 0 4px; }
-      .lead { font-size: 14.5px; margin-bottom: 20px; }
+      .docs-header {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+      }
+      .eyebrow { font-size: 11px; margin-bottom: 6px; }
+      h1 { font-size: 24px; margin-bottom: 6px; }
+      h2 { font-size: 18px; margin-bottom: 10px; }
+      h3 { font-size: 15px; margin: 14px 0 5px; }
+      .lead { font-size: 14px; }
 
       .doc-section {
-        scroll-margin-top: 112px;
+        scroll-margin-top: 66px;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 16px;
+        padding: 15px 14px;
         margin-bottom: 12px;
       }
       .doc-section:last-child { border-bottom: 1px solid var(--border); }
-      .callout { background: var(--surface-alt); }
+      .doc-section ul, .doc-section ol { padding-left: 18px; }
+      .doc-section li { margin-bottom: 7px; }
+      .callout {
+        background: var(--surface-alt);
+        padding: 10px 12px;
+        font-size: 13.5px;
+      }
 
-      footer { padding: 20px 0 28px; }
-      .footer-inner { flex-direction: column; gap: 8px; }
+      footer { padding: 18px 0 26px; font-size: 12.5px; }
+      .footer-inner { flex-direction: column; gap: 6px; }
     }
   </style>
 </head>
@@ -328,26 +338,28 @@
 
   <main class="container docs-layout">
     <aside class="toc">
-      <div class="toc-title">On This Page</div>
-      <div class="toc-links">
-        <a href="#quickstart">Quick Start</a>
-        <a href="#code-protection">Code Protection</a>
-        <a href="#obfuscation">R8 &amp; Control-Flow</a>
-        <a href="#resources">ARSC &amp; Res Dir</a>
-        <a href="#runtime-shield">Runtime Shield</a>
+      <div class="toc-title">Sections</div>
+      <div class="toc-links" id="toc-links">
+        <a class="active" href="#quickstart">Quick Start</a>
+        <a href="#code-protection">Code</a>
+        <a href="#obfuscation">R8 &amp; CFF</a>
+        <a href="#resources">ARSC &amp; Res</a>
+        <a href="#runtime-shield">Shield</a>
         <a href="#app-hook">App Hook</a>
         <a href="#signing">Signing</a>
         <a href="#repack">REPACK</a>
-        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#troubleshooting">Help</a>
       </div>
     </aside>
 
-    <div>
-      <span class="eyebrow">User Guide</span>
-      <h1>Fortify Documentation</h1>
-      <p class="lead">
-        Reference manual for configuring protection modules, avoiding module conflicts, and inspecting APKs in REPACK Studio.
-      </p>
+    <div class="docs-content">
+      <div class="docs-header">
+        <span class="eyebrow">User Guide</span>
+        <h1>Fortify Documentation</h1>
+        <p class="lead">
+          Reference manual for configuring protection modules, avoiding conflicts, and using REPACK Studio.
+        </p>
+      </div>
 
       <section class="doc-section" id="quickstart">
         <h2>1. Quick Start</h2>
@@ -455,8 +467,20 @@
   <footer>
     <div class="container footer-inner">
       <span>Fortify Documentation</span>
-      <span><a href="index.html">Back to Home</a> &middot; <a href="https://github.com/inmsuvo/apk-fortify" target="_blank" rel="noopener">GitHub</a></span>
+      <span><a href="index.html">Back to Home</a> &middot; <a href="https://github.com/inmsuvo/fortify" target="_blank" rel="noopener">GitHub</a></span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll("#toc-links a"));
+      links.forEach(function (a) {
+        a.addEventListener("click", function () {
+          links.forEach(function (x) { x.classList.remove("active"); });
+          a.classList.add("active");
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
