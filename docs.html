@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortify Documentation</title>
+  <meta name="description" content="Complete user guide for Fortify APK Protector and REPACK Studio.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">F</span>
+        <span>Fortify</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="docs.html">Docs</a>
+        <a href="index.html#download">Download</a>
+        <a href="https://t.me/apkfortify" target="_blank" rel="noopener">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container docs-layout">
+    <aside class="toc">
+      <div class="toc-title">On This Page</div>
+      <a href="#quickstart">Quick Start</a>
+      <a href="#code-protection">Code Protection</a>
+      <a href="#obfuscation">R8 &amp; Control-Flow</a>
+      <a href="#resources">ARSC &amp; Res Dir</a>
+      <a href="#runtime-shield">Runtime Shield &amp; VPN</a>
+      <a href="#app-hook">Hook Original Application</a>
+      <a href="#signing">Signing &amp; Zipalign</a>
+      <a href="#repack">REPACK Studio</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </aside>
+
+    <div>
+      <span class="eyebrow">User Guide</span>
+      <h1>Fortify Documentation</h1>
+      <p class="lead">
+        Reference manual for configuring protection modules, avoiding module conflicts, and inspecting APKs in REPACK Studio.
+      </p>
+
+      <section class="doc-section" id="quickstart">
+        <h2>1. Quick Start</h2>
+        <ol>
+          <li>Open the <strong>Target</strong> tab and pick your input APK, signing keystore (or built-in debug keystore), and target ABIs.</li>
+          <li>Switch to the <strong>Modules</strong> tab and enable only the protections your app needs.</li>
+          <li>Tap <strong>Protect APK</strong> (or <strong>Sign APK</strong> if all protection switches are off for fast Sign-Only mode).</li>
+          <li>Monitor progress in the <strong>Console</strong> tab. Output APKs are published to your device&rsquo;s <code>Downloads</code> folder.</li>
+        </ol>
+        <div class="callout">
+          <strong>Rule of thumb:</strong> Do not target the exact same package with <strong>Dex Guard</strong>, <strong>String Encryption</strong>, and <strong>DEX Bytecode VM</strong> at the same time &mdash; Fortify validates and blocks overlapping class scopes across those three modules.
+        </div>
+      </section>
+
+      <section class="doc-section" id="code-protection">
+        <h2>2. Code Protection</h2>
+        <h3>Dex Guard</h3>
+        <p>
+          Encrypts the classes inside your selected packages and loads them dynamically at launch. When an APK uses a custom <code>Application</code> class that extends other base Application classes, Fortify automatically keeps the entire Application inheritance chain in the main DEX so startup never fails.
+        </p>
+        <h3>DEX Bytecode VM</h3>
+        <p>
+          Compiles eligible methods inside your chosen targets into custom bytecode executed by Fortify&rsquo;s native interpreter. Use this for high-value logic such as license checks, crypto routines, and protocol handlers.
+        </p>
+        <h3>String &amp; Asset Encryption</h3>
+        <p>
+          <strong>String Encryption</strong> encrypts string literals in selected packages and decrypts them on demand at runtime. <strong>Asset Encryption</strong> seals selected files under <code>assets/</code> and transparently serves them through the runtime hook.
+        </p>
+      </section>
+
+      <section class="doc-section" id="obfuscation">
+        <h2>3. Custom R8 &amp; Control-Flow</h2>
+        <h3>Custom R8 Effort Levels</h3>
+        <ul>
+          <li><strong>Light</strong> &mdash; Renames private/internal members safely with minimal risk.</li>
+          <li><strong>Balanced</strong> &mdash; Renames classes, methods, and fields inside your selected scope while preserving manifest/XML-referenced types.</li>
+          <li><strong>Aggressive</strong> &mdash; Performs full package-path flattening and maximum symbol renaming across your selected scope (supports custom Unicode charsets).</li>
+        </ul>
+        <h3>Control-Flow Obfuscator</h3>
+        <p>
+          Hardens methods in your chosen packages with runtime-dependent opaque predicates, unreachable arithmetic loops, and integer constant masking so static decompilers cannot fold branches away.
+        </p>
+        <h3>Anti-JADX &amp; ZIP / ELF Hardening</h3>
+        <p>
+          Enable <strong>Anti-JADX</strong> to disrupt automated decompilation, <strong>ZIP Pseudo-Encryption</strong> to confuse basic archive extractors, and <strong>ELF (.so) Protection</strong> to strip non-essential metadata from bundled native libraries.
+        </p>
+      </section>
+
+      <section class="doc-section" id="resources">
+        <h2>4. ARSC &amp; Res Dir Obfuscator</h2>
+        <p>
+          Fortify separates resource hardening into two independent modules so you can use either one alone or both together:
+        </p>
+        <ul>
+          <li><strong>ARSC Obfuscator</strong> &mdash; Obfuscates resource type and key names inside <code>resources.arsc</code> with a custom prefix and keep list.</li>
+          <li><strong>Res Dir Obfuscator</strong> &mdash; Remaps <code>res/...</code> paths to a custom directory name and filename alphabet (full Unicode supported). Turn on <strong>Also obfuscate file extensions</strong> to randomize file extensions as well. Original <code>STORED</code> compression is preserved for raw media/font descriptors.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="runtime-shield">
+        <h2>5. Runtime Shield &amp; VPN / Proxy Guard</h2>
+        <p>
+          Enable individual checks inside <strong>Runtime Shield</strong> (Anti-Debug, Anti-Frida, Anti-Hook, Anti-Root, Anti-Emulator, Tamper Check) and <strong>VPN / Proxy Detector</strong>. Runtime checks run inside native C++ code and are also embedded into the native decryption libraries so stripping Java calls alone cannot bypass them.
+        </p>
+      </section>
+
+      <section class="doc-section" id="app-hook">
+        <h2>6. Hook Original Application</h2>
+        <p>
+          By default, Fortify wraps a custom <code>Application</code> class with <code>GuardApp</code>. If you enable <strong>Hook Original Application</strong> in Modules:
+        </p>
+        <ul>
+          <li><code>AndroidManifest.xml</code> keeps the app&rsquo;s original <code>android:name</code> untouched.</li>
+          <li>Fortify injects <code>GuardApp.initAll(context)</code> directly after <code>super.attachBaseContext(context)</code> in the app&rsquo;s existing Application class.</li>
+          <li>When <strong>Debugging (Crash Logger)</strong> is also enabled, <code>GuardApp.installCrashHandler(this)</code> is injected before <code>super.onCreate()</code>.</li>
+          <li>If the APK has no custom Application class in DEX, Fortify automatically falls back to <code>GuardApp</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="signing">
+        <h2>7. Signing &amp; Zipalign</h2>
+        <p>
+          Fortify supports APK Signature Schemes <strong>V1</strong>, <strong>V2</strong>, and <strong>V3</strong> along with <strong>4KB</strong> and <strong>16KB</strong> page alignment (recommended for Android 15+ devices). At least one signature scheme must remain enabled.
+        </p>
+      </section>
+
+      <section class="doc-section" id="repack">
+        <h2>8. REPACK Studio</h2>
+        <p>
+          Switch the top mode bar to <strong>REPACK</strong> to open any APK lazily without extracting the entire archive. You can browse files, edit Smali/DEX, inspect ARSC tables, view ELF <code>.so</code> exports, search strings, and rebuild + sign modified APKs directly on-device.
+        </p>
+      </section>
+
+      <section class="doc-section" id="troubleshooting">
+        <h2>9. Troubleshooting</h2>
+        <ul>
+          <li><strong>App crashes on launch after enabling protections:</strong> Turn on <strong>Debugging (Crash Logger)</strong>, run the protected APK once, and paste the clipboard stack trace to see which class or resource failed.</li>
+          <li><strong>Reflection / JSON / Hilt / Dagger errors under Custom R8:</strong> Add reflection-accessed classes to your R8 scope exclusions or switch from Aggressive to Balanced.</li>
+          <li><strong>Need help or updates?</strong> Join the community at <a href="https://t.me/apkfortify" target="_blank" rel="noopener">t.me/apkfortify</a>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Fortify Documentation</span>
+      <span><a href="index.html">Back to Home</a> &middot; <a href="https://github.com/inmsuvo/fortify" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
