@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortify — On-Device Android APK Protector &amp; REPACK Studio</title>
+  <meta name="description" content="On-device Android APK hardening, DEX encryption, bytecode virtualization, Custom R8, resource obfuscation, native runtime shield, and REPACK APK editor.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">F</span>
+        <span>Fortify</span>
+      </a>
+      <nav class="nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="docs.html">Docs</a>
+        <a href="#download">Download</a>
+        <a href="https://t.me/apkfortify" target="_blank" rel="noopener">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Android 7 – 15 &middot; On-Device Engine</span>
+        <h1>Harden, inspect, and repack Android APKs directly on your phone.</h1>
+        <p class="lead">
+          Fortify combines native C++ protection engines, DEX &amp; string encryption, bytecode virtualization,
+          Custom R8 renaming, independent ARSC &amp; resource directory obfuscation, and a full REPACK APK editor
+          in one fast Android app.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="hero-download" href="#download">Download APK</a>
+          <a class="btn" href="docs.html">Read Documentation</a>
+          <a class="btn" href="https://github.com/inmsuvo/fortify/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+        <div class="meta-strip">
+          <span id="release-version">Latest Release: checking&hellip;</span>
+          <span>Min Android: 7.0 (API 24)</span>
+          <span>Target: Android 15 (API 36)</span>
+          <span>4KB / 16KB Zipalign + V1/V2/V3 Sign</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Core Capabilities</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag tag-accent">CODE</span>
+            <h3>Dex Guard &amp; Bytecode VM</h3>
+            <p>Encrypt selected packages, virtualize sensitive methods into a native interpreter, and harden control flow against static decompilers.</p>
+          </article>
+          <article class="card">
+            <span class="tag tag-accent">OBFUSCATION</span>
+            <h3>Custom R8 &amp; Strings</h3>
+            <p>Choose Light, Balanced, or Aggressive (package-flattening) renaming with custom Unicode charsets, plus runtime string and asset encryption.</p>
+          </article>
+          <article class="card">
+            <span class="tag tag-accent">RUNTIME</span>
+            <h3>Native Shield &amp; VPN Guard</h3>
+            <p>Native C++ anti-debug, anti-Frida, anti-hook, root, emulator, tamper, and VPN/Proxy checks embedded directly into the native protection layer.</p>
+          </article>
+          <article class="card">
+            <span class="tag">RESOURCES</span>
+            <h3>ARSC &amp; Res Dir Obfuscator</h3>
+            <p>Two independent modules: obfuscate resource table names or remap <code>res/</code> into custom Unicode directories with optional extension randomization.</p>
+          </article>
+          <article class="card">
+            <span class="tag">COMPATIBILITY</span>
+            <h3>Hook Original Application</h3>
+            <p>Preserve the target app&rsquo;s manifest <code>android:name</code> and inject hooks straight into its existing Application class, with automatic Dex Guard hierarchy keep.</p>
+          </article>
+          <article class="card">
+            <span class="tag tag-green">EDITOR</span>
+            <h3>REPACK Studio</h3>
+            <p>Browse and edit DEX/Smali, ARSC tables, XML, native <code>.so</code> symbols, and strings on-device without unpacking the full APK to disk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <h2>Download Fortify</h2>
+        <p class="lead" style="font-size:15px;margin-bottom:20px;">
+          Pick the build matching your device CPU for the smallest download, or choose <strong>Universal</strong> if you are unsure.
+        </p>
+
+        <table class="apk-table">
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th>Best For</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>arm64-v8a</code> <span class="tag tag-green" style="margin:0 0 0 6px;">Recommended</span></td>
+              <td>Modern 64-bit Android phones &amp; tablets</td>
+              <td><a class="btn btn-primary" data-abi="arm64-v8a" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a></td>
+            </tr>
+            <tr>
+              <td><code>armeabi-v7a</code></td>
+              <td>Older 32-bit ARM Android devices</td>
+              <td><a class="btn" data-abi="armeabi-v7a" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a></td>
+            </tr>
+            <tr>
+              <td><code>universal</code></td>
+              <td>All ABIs bundled in a single APK</td>
+              <td><a class="btn" data-abi="universal" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a></td>
+            </tr>
+            <tr>
+              <td><code>x86_64</code></td>
+              <td>64-bit Android emulators &amp; Chromebooks</td>
+              <td><a class="btn" data-abi="x86_64" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a></td>
+            </tr>
+            <tr>
+              <td><code>x86</code></td>
+              <td>32-bit Android emulators</td>
+              <td><a class="btn" data-abi="x86" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout" style="margin-top:20px;">
+          <strong>Install note:</strong> After downloading the APK, allow &ldquo;Install unknown apps&rdquo; for your browser or file manager if Android prompts you.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Fortify &mdash; Intended solely for personal code protection.</span>
+      <span>
+        <a href="docs.html">Documentation</a> &middot;
+        <a href="https://github.com/inmsuvo/fortify" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="https://t.me/apkfortify" target="_blank" rel="noopener">Telegram</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var repo = "inmsuvo/fortify";
+      var verEl = document.getElementById("release-version");
+      fetch("https://api.github.com/repos/" + repo + "/releases/latest", {
+        headers: { "Accept": "application/vnd.github+json" }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel || !rel.tag_name) {
+            verEl.textContent = "Latest Release: see GitHub Releases";
+            return;
+          }
+          verEl.textContent = "Latest Release: " + rel.tag_name;
+          var assets = rel.assets || [];
+          document.querySelectorAll("a[data-abi]").forEach(function (link) {
+            var abi = link.getAttribute("data-abi");
+            var match = assets.find(function (a) {
+              var n = (a.name || "").toLowerCase();
+              if (!n.endsWith(".apk")) return false;
+              if (abi === "x86") return n.indexOf("x86") >= 0 && n.indexOf("x86_64") < 0;
+              return n.indexOf(abi) >= 0;
+            });
+            if (match && match.browser_download_url) {
+              link.href = match.browser_download_url;
+              var mb = (match.size / (1024 * 1024)).toFixed(1);
+              link.textContent = "Download (" + mb + " MB)";
+            } else if (rel.html_url) {
+              link.href = rel.html_url;
+            }
+          });
+        })
+        .catch(function () {
+          verEl.textContent = "Latest Release: see GitHub Releases";
+        });
+    })();
+  </script>
+</body>
+</html>
