@@ -2,12 +2,382 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fortify — On-Device Android APK Protector &amp; REPACK Studio</title>
   <meta name="description" content="On-device Android APK hardening, DEX encryption, bytecode virtualization, Custom R8, resource obfuscation, native runtime shield, and REPACK APK editor.">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #f1ede7;
+      --surface-alt: #e7e2da;
+      --border: #d5cec8;
+      --border-hi: #aba19b;
+      --ink: #1b1a18;
+      --muted: #544d48;
+      --accent: #b82b00;
+      --accent-soft: #ffdfd5;
+      --on-accent: #fffbf9;
+      --green: #157a3e;
+      --green-soft: #d6f2e0;
+      --mono-bg: #ece8e1;
+      --font-display: Georgia, "Caladea", "Times New Roman", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Carlito", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "Liberation Mono", Menlo, Consolas, monospace;
+      --max-w: 1040px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1012;
+        --surface: #16181b;
+        --surface-alt: #1f2227;
+        --border: #2b2e34;
+        --border-hi: #464a52;
+        --ink: #ece8e2;
+        --muted: #a5a19c;
+        --accent: #ff5a32;
+        --accent-soft: #4c1508;
+        --on-accent: #210500;
+        --green: #4ade80;
+        --green-soft: #10301e;
+        --mono-bg: #0a0b0d;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    a, button {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    a:focus, button:focus { outline: none; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav a { color: var(--muted); }
+    .nav a.active { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-top: 0;
+    }
+    h1 { font-size: 44px; margin-bottom: 14px; }
+    h2 { font-size: 28px; margin-bottom: 14px; }
+    h3 { font-size: 18px; margin-bottom: 6px; }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border-hi);
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .spec-row:first-child { padding-top: 0; }
+    .spec-row:last-child { padding-bottom: 0; border-bottom: none; }
+    .spec-label { color: var(--muted); }
+    .spec-val { font-family: var(--font-mono); font-weight: 700; color: var(--ink); text-align: right; }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-green  { background: var(--green-soft); color: var(--green); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--mono-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Desktop APK table */
+    .apk-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .apk-table th, .apk-table td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .apk-table th {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    .apk-table tr:last-child td { border-bottom: none; }
+    .apk-cards { display: none; }
+
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Phone-native layout */
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      .container { padding: 0 14px; }
+      .topbar-inner { height: 54px; gap: 10px; }
+      .brand { font-size: 18px; gap: 8px; }
+      .brand-mark { width: 26px; height: 26px; font-size: 13px; border-radius: 6px; }
+      .nav { gap: 12px; font-size: 13px; }
+      .nav a.hide-mobile { display: none; }
+
+      .hero { padding: 26px 0 24px; }
+      h1 { font-size: 27px; margin-bottom: 10px; }
+      h2 { font-size: 21px; margin-bottom: 10px; }
+      .lead { font-size: 14.5px; margin-bottom: 18px; }
+
+      .cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .cta-row .btn { width: 100%; padding: 13px 16px; font-size: 14.5px; border-radius: 10px; }
+
+      .spec-box { padding: 14px; border-radius: 10px; }
+      .spec-row { padding: 8px 0; font-size: 12.5px; }
+
+      .section { padding: 28px 0; }
+      .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .card { padding: 14px; border-radius: 10px; }
+
+      /* Replace table with mobile APK cards */
+      .apk-table { display: none; }
+      .apk-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .apk-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .apk-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .apk-card-desc {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .apk-card .btn {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 8px;
+      }
+
+      footer { padding: 20px 0 28px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+    }
+  </style>
 </head>
-<body>
+<body oncontextmenu="return false">
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="index.html">
@@ -18,32 +388,51 @@
         <a class="active" href="index.html">Home</a>
         <a href="docs.html">Docs</a>
         <a href="#download">Download</a>
-        <a href="https://t.me/apkfortify" target="_blank" rel="noopener">Community</a>
+        <a class="hide-mobile" href="https://t.me/apkfortify" target="_blank" rel="noopener">Community</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Android 7 – 15 &middot; On-Device Engine</span>
-        <h1>Harden, inspect, and repack Android APKs directly on your phone.</h1>
-        <p class="lead">
-          Fortify combines native C++ protection engines, DEX &amp; string encryption, bytecode virtualization,
-          Custom R8 renaming, independent ARSC &amp; resource directory obfuscation, and a full REPACK APK editor
-          in one fast Android app.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" id="hero-download" href="#download">Download APK</a>
-          <a class="btn" href="docs.html">Read Documentation</a>
-          <a class="btn" href="https://github.com/inmsuvo/fortify/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Android 7 – 15 &middot; On-Device Engine</span>
+          <h1>Harden, inspect, and repack Android APKs directly on your phone.</h1>
+          <p class="lead">
+            Fortify combines native C++ protection engines, DEX &amp; string encryption, bytecode virtualization,
+            Custom R8 renaming, independent ARSC &amp; resource directory obfuscation, and a full REPACK APK editor
+            in one fast Android app.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download">Download APK</a>
+            <a class="btn" href="docs.html">Read Documentation</a>
+            <a class="btn" href="https://github.com/inmsuvo/fortify/releases" target="_blank" rel="noopener">GitHub Releases</a>
+          </div>
         </div>
-        <div class="meta-strip">
-          <span id="release-version">Latest Release: checking&hellip;</span>
-          <span>Min Android: 7.0 (API 24)</span>
-          <span>Target: Android 15 (API 36)</span>
-          <span>4KB / 16KB Zipalign + V1/V2/V3 Sign</span>
-        </div>
+
+        <aside class="spec-box">
+          <div class="spec-row">
+            <span class="spec-label">Latest Release</span>
+            <span class="spec-val" id="release-version">Checking&hellip;</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Minimum Android</span>
+            <span class="spec-val">7.0 (API 24)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Target Android</span>
+            <span class="spec-val">15 (API 36)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Packaging</span>
+            <span class="spec-val">4KB / 16KB Align</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Signing</span>
+            <span class="spec-val">V1 / V2 / V3</span>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -88,10 +477,11 @@
     <section class="section" id="download">
       <div class="container">
         <h2>Download Fortify</h2>
-        <p class="lead" style="font-size:15px;margin-bottom:20px;">
+        <p class="lead" style="font-size:15px;margin-bottom:18px;">
           Pick the build matching your device CPU for the smallest download, or choose <strong>Universal</strong> if you are unsure.
         </p>
 
+        <!-- Desktop table -->
         <table class="apk-table">
           <thead>
             <tr>
@@ -129,7 +519,42 @@
           </tbody>
         </table>
 
-        <div class="callout" style="margin-top:20px;">
+        <!-- Phone cards -->
+        <div class="apk-cards">
+          <div class="apk-card">
+            <div class="apk-card-top">
+              <code>arm64-v8a</code>
+              <span class="tag tag-green" style="margin:0;">Recommended</span>
+            </div>
+            <p class="apk-card-desc">Modern 64-bit Android phones &amp; tablets</p>
+            <a class="btn btn-primary" data-abi="arm64-v8a" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a>
+          </div>
+          <div class="apk-card">
+            <div class="apk-card-top">
+              <code>universal</code>
+              <span class="tag" style="margin:0;">All CPUs</span>
+            </div>
+            <p class="apk-card-desc">All ABIs bundled in a single APK</p>
+            <a class="btn" data-abi="universal" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a>
+          </div>
+          <div class="apk-card">
+            <div class="apk-card-top"><code>armeabi-v7a</code></div>
+            <p class="apk-card-desc">Older 32-bit ARM Android devices</p>
+            <a class="btn" data-abi="armeabi-v7a" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a>
+          </div>
+          <div class="apk-card">
+            <div class="apk-card-top"><code>x86_64</code></div>
+            <p class="apk-card-desc">64-bit Android emulators &amp; Chromebooks</p>
+            <a class="btn" data-abi="x86_64" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a>
+          </div>
+          <div class="apk-card">
+            <div class="apk-card-top"><code>x86</code></div>
+            <p class="apk-card-desc">32-bit Android emulators</p>
+            <a class="btn" data-abi="x86" href="https://github.com/inmsuvo/fortify/releases/latest">Download</a>
+          </div>
+        </div>
+
+        <div class="callout">
           <strong>Install note:</strong> After downloading the APK, allow &ldquo;Install unknown apps&rdquo; for your browser or file manager if Android prompts you.
         </div>
       </div>
@@ -157,10 +582,10 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (rel) {
           if (!rel || !rel.tag_name) {
-            verEl.textContent = "Latest Release: see GitHub Releases";
+            verEl.textContent = "GitHub Releases";
             return;
           }
-          verEl.textContent = "Latest Release: " + rel.tag_name;
+          verEl.textContent = rel.tag_name;
           var assets = rel.assets || [];
           document.querySelectorAll("a[data-abi]").forEach(function (link) {
             var abi = link.getAttribute("data-abi");
@@ -180,7 +605,7 @@
           });
         })
         .catch(function () {
-          verEl.textContent = "Latest Release: see GitHub Releases";
+          verEl.textContent = "GitHub Releases";
         });
     })();
   </script>
