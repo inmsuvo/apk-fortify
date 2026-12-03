@@ -4,10 +4,10 @@ On-device Android APK protector and REPACK studio for Android 7.0â€“15 (API 24â€
 
 Fortify combines native C++ protection engines, DEX and string encryption, bytecode virtualization, Custom R8 renaming, independent ARSC and resource directory obfuscation, native runtime shielding, and an on-device APK editor in one Android app.
 
-- **Website & Downloads:** [inmsuvo.github.io/fortify](https://www.google.com/search?q=https://inmsuvo.github.io/apk-fortify/)
-- **Documentation:** [inmsuvo.github.io/fortify/docs](https://www.google.com/search?q=https://inmsuvo.github.io/apk-fortify/docs)
-- **Releases:** [github.com/inmsuvo/fortify/releases](https://www.google.com/search?q=https://github.com/inmsuvo/apk-fortify/releases)
-- **Community:** [t.me/apkfortify](https://www.google.com/search?q=https://t.me/apkfortify)
+- **Website & Downloads:** [inmsuvo.github.io/fortify](https://inmsuvo.github.io/apk-fortify/)
+- **Documentation:** [inmsuvo.github.io/fortify/docs](https://inmsuvo.github.io/apk-fortify/docs)
+- **Releases:** [github.com/inmsuvo/fortify/releases](https://github.com/inmsuvo/apk-fortify/releases)
+- **Community:** [t.me/apkfortify](https://t.me/apkfortify)
 
 ## Features
 
@@ -34,7 +34,7 @@ Fortify combines native C++ protection engines, DEX and string encryption, bytec
 
 ## Download & Install
 
-Grab the latest release from [GitHub Releases](https://www.google.com/search?q=https://github.com/inmsuvo/apk-fortify/releases/latest) or the [download page](https://www.google.com/search?q=https://inmsuvo.github.io/apk-fortify/%23download):
+Grab the latest release from [GitHub Releases](https://github.com/inmsuvo/apk-fortify/releases/latest) or the [download page](https://inmsuvo.github.io/apk-fortify/%23download):
 
 | Variant | Target Devices |
 | --- | --- |
@@ -51,7 +51,7 @@ Grab the latest release from [GitHub Releases](https://www.google.com/search?q=h
 3. Tap **Protect APK** (or **Sign APK** with all modules off for Sign-Only mode).
 4. Monitor progress in **Console**; protected APKs are saved to your device's `Downloads` folder.
 
-For full module configuration details and troubleshooting, read the [Documentation](https://www.google.com/search?q=https://inmsuvo.github.io/apk-fortify/docs).
+For full module configuration details and troubleshooting, read the [Documentation](https://inmsuvo.github.io/apk-fortify/docs).
 
 ## Requirements
 
