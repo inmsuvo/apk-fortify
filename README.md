@@ -34,7 +34,7 @@ Fortify combines native C++ protection engines, DEX and string encryption, bytec
 
 ## Download & Install
 
-Grab the latest release from [GitHub Releases](https://github.com/inmsuvo/apk-fortify/releases/latest) or the [download page](https://inmsuvo.github.io/apk-fortify/%23download):
+Grab the latest release from [GitHub Releases](https://github.com/inmsuvo/apk-fortify/releases/latest) or the [download page](https://inmsuvo.github.io/apk-fortify/#download):
 
 | Variant | Target Devices |
 | --- | --- |
