@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fortify — On-Device Android APK Protector &amp; REPACK Studio</title>
-  <meta name="description" content="On-device Android APK hardening, DEX encryption, bytecode virtualization, Custom R8, resource obfuscation, native runtime shield, and REPACK APK editor.">
+  <meta name="description" content="On-device Android APK hardening with unified libFortify.so runtime, DexGuard+, DEX VMPro, Secure Vault, Custom R8, resource obfuscation, APKS/AAB converters, and REPACK Studio.">
   <style>
     :root {
       --bg: #f8f6f2;
@@ -397,12 +397,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Android 7 – 15 &middot; On-Device Engine</span>
-          <h1>Harden, inspect, and repack Android APKs directly on your phone.</h1>
+          <span class="eyebrow">Android 7 – 15 &middot; Unified Native Engine</span>
+          <h1>Harden, convert, and repack Android APKs directly on your phone.</h1>
           <p class="lead">
-            Fortify combines native C++ protection engines, DEX &amp; string encryption, bytecode virtualization,
-            Custom R8 renaming, independent ARSC &amp; resource directory obfuscation, and a full REPACK APK editor
-            in one fast Android app.
+            Fortify unites a fast single-library native runtime (<code>libFortify.so</code>), DexGuard+, DEX VMPro,
+            Secure Vault, Custom R8, Manifest/ARSC/Res Dir obfuscation, APKS/AAB converters, and a full REPACK APK
+            studio in one Android app.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#download">Download APK</a>
@@ -425,12 +425,12 @@
             <span class="spec-val">15 (API 36)</span>
           </div>
           <div class="spec-row">
-            <span class="spec-label">Packaging</span>
-            <span class="spec-val">4KB / 16KB Align</span>
+            <span class="spec-label">Runtime</span>
+            <span class="spec-val">Unified libFortify.so</span>
           </div>
           <div class="spec-row">
-            <span class="spec-label">Signing</span>
-            <span class="spec-val">V1 / V2 / V3</span>
+            <span class="spec-label">Signing &amp; Align</span>
+            <span class="spec-val">V1/V2/V3 &middot; 4K/16K</span>
           </div>
         </aside>
       </div>
@@ -442,33 +442,33 @@
         <div class="grid-3">
           <article class="card">
             <span class="tag tag-accent">CODE</span>
-            <h3>Dex Guard &amp; Bytecode VM</h3>
-            <p>Encrypt selected packages, virtualize sensitive methods into a native interpreter, and harden control flow against static decompilers.</p>
+            <h3>DexGuard+ &amp; DEX VMPro</h3>
+            <p>Encrypt packages with Dex Guard or DexGuard+, and virtualize sensitive methods with DEX Bytecode VM or DEX VMPro&mdash;bound to Triple APK integrity inside unified <code>libFortify.so</code>.</p>
           </article>
           <article class="card">
             <span class="tag tag-accent">OBFUSCATION</span>
-            <h3>Custom R8 &amp; Strings</h3>
-            <p>Choose Light, Balanced, or Aggressive (package-flattening) renaming with custom Unicode charsets, plus runtime string and asset encryption.</p>
+            <h3>Custom R8, Strings &amp; CFF</h3>
+            <p>Choose Light, Balanced, or Aggressive renaming with 1-tap <code>a-z</code>, <code>a-Z</code>, and Symbol presets, plus control-flow hardening, constant masking, and string/asset encryption.</p>
           </article>
           <article class="card">
             <span class="tag tag-accent">RUNTIME</span>
-            <h3>Native Shield &amp; VPN Guard</h3>
-            <p>Native C++ anti-debug, anti-Frida, anti-hook, root, emulator, tamper, and VPN/Proxy checks embedded directly into the native protection layer.</p>
+            <h3>Native RASP &amp; Secure Vault</h3>
+            <p>Pure C++ anti-debug, anti-Frida, anti-hook, root, emulator, tamper, anti-MITM, anti-clone, and VPN/Proxy checks&mdash;plus transparent native Secure Vault file encryption.</p>
           </article>
           <article class="card">
             <span class="tag">RESOURCES</span>
-            <h3>ARSC &amp; Res Dir Obfuscator</h3>
-            <p>Two independent modules: obfuscate resource table names or remap <code>res/</code> into custom Unicode directories with optional extension randomization.</p>
+            <h3>Manifest, ARSC &amp; Res Dir</h3>
+            <p>Independently harden <code>AndroidManifest.xml</code>, <code>resources.arsc</code>, and <code>res/</code> paths (including root mapping, <code>{RAN}</code> names, and extension randomization) with Compose font safety.</p>
           </article>
           <article class="card">
-            <span class="tag">COMPATIBILITY</span>
-            <h3>Hook Original Application</h3>
-            <p>Preserve the target app&rsquo;s manifest <code>android:name</code> and inject hooks straight into its existing Application class, with automatic Dex Guard hierarchy keep.</p>
+            <span class="tag">TOOLKIT</span>
+            <h3>KeyStore, APKS, AAB &amp; Extract</h3>
+            <p>Generate <code>.p12</code>/<code>.jks</code> keystores with global V1/V2/V3 signing &amp; 4KB/16KB alignment, convert <code>.apks</code>/<code>.aab</code> bundles to APK, and extract installed apps on-device.</p>
           </article>
           <article class="card">
             <span class="tag tag-green">EDITOR</span>
-            <h3>REPACK Studio</h3>
-            <p>Browse and edit DEX/Smali, ARSC tables, XML, native <code>.so</code> symbols, and strings on-device without unpacking the full APK to disk.</p>
+            <h3>REPACK Studio &amp; MCP</h3>
+            <p>Browse and edit DEX/Smali, ARSC tables, XML, native <code>.so</code> symbols, and strings lazily without full extraction&mdash;with an embedded MCP server for AI-assisted inspection.</p>
           </article>
         </div>
       </div>
